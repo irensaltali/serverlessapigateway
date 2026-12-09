@@ -23,7 +23,10 @@ jobs:
 
       # The docs repository must be accessible with this read-only token.
       # Do not supply privileged cross-repository credentials to PR code.
+      # Dependabot PRs receive a restricted token that cannot access cross-repository
+      # resources; skip this step and the docs check for those PRs.
       - name: Checkout GitBook docs repo (requires read access)
+        if: github.actor != 'dependabot[bot]'
         uses: actions/checkout@v4
         with:
           repository: irensaltali/serverlessapigateway-gitbook
@@ -56,4 +59,5 @@ jobs:
         run: npm run test:coverage
 
       - name: Run Docs Sync Checks
+        if: github.actor != 'dependabot[bot]'
         run: npm run docs:check
